@@ -26,6 +26,8 @@ next-env.d.ts.bak
 
 # Testing & Coverage
 coverage/
+playwright-report/
+test-results/
 *.lcov
 .nyc_output/
 vitest.config.ts.timestamp*
