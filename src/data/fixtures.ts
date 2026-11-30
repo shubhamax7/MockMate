@@ -585,3 +585,16 @@ export const GUIDED_SESSION_INTRO = {
   interviewerLine:
     "This is guided practice, so take your time — hints, explanations and a model answer are available as you go. Let's start with the exercise you picked.",
 };
+
+/**
+ * Skill coverage radar data — derived from the demo session set.
+ * Each score (0–100) represents assessed coverage depth, not raw correctness.
+ */
+export const SKILL_RADAR_DATA = [
+  { skill: "Data structures", score: 78, fullMark: 100 as const },
+  { skill: "Algorithms", score: 65, fullMark: 100 as const },
+  { skill: "System design", score: 72, fullMark: 100 as const },
+  { skill: "Databases", score: 69, fullMark: 100 as const },
+  { skill: "Communication", score: 64, fullMark: 100 as const },
+  { skill: "Problem solving", score: 71, fullMark: 100 as const },
+];

@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
 import { DemoLabel } from "@/components/demo-label";
 import { ProgressChart } from "@/components/charts/progress-chart";
+import { SkillRadar } from "@/components/charts/skill-radar";
 import {
   Card,
   CardContent,
@@ -16,6 +17,7 @@ import {
   PROGRESS_SERIES,
   PRACTISED_SKILLS,
   SAMPLE_REPORT,
+  SKILL_RADAR_DATA,
 } from "@/data/fixtures";
 import { formatRelative } from "@/lib/format";
 
@@ -63,6 +65,58 @@ export default function ProgressPage() {
             <ProgressChart data={PROGRESS_SERIES} height={300} />
           </CardContent>
         </Card>
+
+        {/* Skill coverage radar */}
+        <div className="grid gap-6 md:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">Skill coverage radar</CardTitle>
+              <CardDescription>
+                How broadly your demo sessions have covered each domain — not a
+                competency certificate, just where you have been practising.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <SkillRadar data={SKILL_RADAR_DATA} height={260} />
+              <p className="mt-2 text-xs text-muted-foreground">
+                Demo values derived from fixture session set.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">Words per minute trend</CardTitle>
+              <CardDescription>
+                Speaking pace across the same six sessions. 120–150 wpm is a
+                comfortable interview delivery range.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="mt-1 space-y-2">
+                {PROGRESS_SERIES.map((p) => (
+                  <div key={p.label} className="flex items-center gap-3 text-sm">
+                    <span className="w-14 shrink-0 text-xs text-muted-foreground tabular-nums">
+                      {p.label}
+                    </span>
+                    <div className="relative flex-1 rounded-full bg-secondary" style={{ height: 8 }}>
+                      <div
+                        className="absolute inset-y-0 left-0 rounded-full bg-primary/60"
+                        style={{ width: `${Math.min(100, (p.wordsPerMinute / 160) * 100)}%` }}
+                      />
+                    </div>
+                    <span className="w-16 text-right text-xs font-medium tabular-nums text-muted-foreground">
+                      {p.wordsPerMinute} wpm
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-3 text-xs text-muted-foreground">
+                Target range 120–150 wpm shown as ~75–94% of bar width.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
 
         <div className="grid gap-6 md:grid-cols-2">
           <Card>

@@ -5,8 +5,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   CalendarClock,
+  Flame,
   Mic,
   Sparkles,
+  TrendingUp,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -74,6 +76,13 @@ export default function DashboardPage() {
 
   const latestWithReport = interviews.find((i) => i.reportAvailable);
 
+  // Derived stats (demo)
+  const totalSessions = interviews.length;
+  const completedSessions = interviews.filter((i) => i.status === "completed").length;
+  const latestTechScore = SAMPLE_REPORT.technical.score ?? 0;
+  const prevTechScore = PROGRESS_SERIES[PROGRESS_SERIES.length - 2]?.technicalScore ?? 0;
+  const scoreDelta = latestTechScore - prevTechScore;
+
   return (
     <AppShell
       title="Overview"
@@ -112,6 +121,52 @@ export default function DashboardPage() {
             </div>
           </div>
         </section>
+
+        {/* Quick stats row */}
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <Card>
+            <CardContent className="pt-4 pb-4">
+              <div className="flex items-center gap-2">
+                <Flame className="size-4 text-primary shrink-0" aria-hidden />
+                <span className="text-xs text-muted-foreground">Streak</span>
+              </div>
+              <p className="mt-1 text-2xl font-semibold tabular-nums">6</p>
+              <p className="text-xs text-muted-foreground">days (demo)</p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-4 pb-4">
+              <div className="flex items-center gap-2">
+                <Mic className="size-4 text-primary shrink-0" aria-hidden />
+                <span className="text-xs text-muted-foreground">Sessions</span>
+              </div>
+              <p className="mt-1 text-2xl font-semibold tabular-nums">{totalSessions}</p>
+              <p className="text-xs text-muted-foreground">{completedSessions} completed</p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-4 pb-4">
+              <div className="flex items-center gap-2">
+                <TrendingUp className="size-4 text-primary shrink-0" aria-hidden />
+                <span className="text-xs text-muted-foreground">Tech score</span>
+              </div>
+              <p className="mt-1 text-2xl font-semibold tabular-nums">{latestTechScore}</p>
+              <p className={`text-xs ${scoreDelta >= 0 ? "text-primary" : "text-warning"}`}>
+                {scoreDelta >= 0 ? "+" : ""}{scoreDelta} vs prev
+              </p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-4 pb-4">
+              <div className="flex items-center gap-2">
+                <Sparkles className="size-4 text-primary shrink-0" aria-hidden />
+                <span className="text-xs text-muted-foreground">Comm. score</span>
+              </div>
+              <p className="mt-1 text-2xl font-semibold tabular-nums">{SAMPLE_REPORT.communication.score ?? "—"}</p>
+              <p className="text-xs text-muted-foreground">{SAMPLE_REPORT.communication.band.split(",")[0]}</p>
+            </CardContent>
+          </Card>
+        </div>
 
         <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
           {/* Progress over time */}

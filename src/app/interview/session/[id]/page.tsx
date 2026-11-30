@@ -292,6 +292,41 @@ export default function SessionPage() {
         </div>
       </header>
 
+      {/* Question progress bar */}
+      {questions && (
+        <div
+          className="w-full bg-secondary"
+          role="progressbar"
+          aria-valuenow={Math.min(questionIndex + 1, totalQuestions)}
+          aria-valuemax={totalQuestions}
+          aria-label={`Question ${Math.min(questionIndex + 1, totalQuestions)} of ${totalQuestions}`}
+        >
+          <div
+            className="h-1 bg-primary transition-all duration-700 ease-out"
+            style={{
+              width: `${(Math.min(questionIndex + 1, totalQuestions) / totalQuestions) * 100}%`,
+            }}
+          />
+          <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-1.5 sm:px-6">
+            {Array.from({ length: totalQuestions }, (_, i) => (
+              <span
+                key={i}
+                className={cn(
+                  "flex h-5 flex-1 items-center justify-center rounded text-[10px] font-semibold tabular-nums transition-colors",
+                  i < questionIndex
+                    ? "bg-primary/20 text-primary"
+                    : i === questionIndex
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-secondary text-muted-foreground",
+                )}
+              >
+                {i + 1}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-4 px-4 py-5 sm:px-6">
         {/* Split view: interviewer | candidate camera */}
         <div className="grid gap-4 md:grid-cols-2" aria-label="Interview room">
