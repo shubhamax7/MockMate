@@ -1,0 +1,76 @@
+# MockMate Thresholds & Policy Configuration (Handbook §7.6, §7.8, §7.9)
+# All numeric thresholds are configurable defaults to be calibrated on the golden dataset.
+
+version: "1.0.0"
+
+endpointing:
+  mock:
+    silence_duration_ms: 800
+    end_of_speech_sensitivity: "low"
+    start_of_speech_sensitivity: "default"
+  coach:
+    silence_duration_ms: 500
+    end_of_speech_sensitivity: "default"
+    start_of_speech_sensitivity: "default"
+  benchmark_reference_ms: 500
+
+pause:
+  tiers_ms:
+    articulatory_max: 250
+    short_max: 700
+    medium_max: 2000
+    long_max: 5000
+  straddle_tolerance_ms: 50
+
+filler:
+  lexicon_version: "1.0.0"
+  tier1_hesitations:
+    - "uh"
+    - "um"
+    - "er"
+    - "ah"
+    - "hmm"
+    - "uhh"
+    - "umm"
+  tier2_discourse:
+    - "like"
+    - "you know"
+    - "i mean"
+    - "basically"
+    - "actually"
+    - "literally"
+    - "sort of"
+    - "kind of"
+    - "right"
+    - "okay"
+    - "so"
+    - "well"
+  tier3_regional_excluded:
+    - "matlab"
+    - "na"
+    - "yaar"
+    - "acha"
+    - "toh"
+    - "haan"
+
+confidence:
+  high_min_coverage: 0.9
+  medium_min_coverage: 0.7
+  low_min_coverage: 0.5
+  high_max_suspect_ratio: 0.05
+  medium_max_suspect_ratio: 0.15
+  min_answer_speech_ms: 10000
+  min_answer_tokens_rate: 30
+  min_answer_tokens_density: 100
+
+scoring:
+  min_scored_questions_for_score: 4
+  min_scored_questions_for_exact: 6
+  technical_weights:
+    c2_correctness: 0.50
+    c3_depth: 0.35
+    c5_project_depth: 0.15
+  communication_weights:
+    content_communication: 0.70
+    language_accuracy_b2: 0.20
+    delivery_a5_a4: 0.10

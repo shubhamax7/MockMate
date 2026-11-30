@@ -584,7 +584,7 @@ export default function ReportPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <SpeechTimeline segments={report.speech.timeline} />
+                <SpeechTimeline timeline={report.speech.timeline} />
                 <p className="mt-3 text-xs text-muted-foreground">
                   Demo timeline — derived from scripted fixture data, not real
                   audio analysis.

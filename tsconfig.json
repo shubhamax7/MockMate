@@ -4,6 +4,8 @@
     ".next/types/**/*.ts",
     "src/**/*.ts",
     "src/**/*.tsx",
+    "packages/**/*.ts",
+    "apps/**/*.ts",
     "next.config.ts",
     "postcss.config.mjs",
     "vitest.config.ts",
@@ -49,6 +51,21 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@ports/*": [
+        "./packages/ports/*"
+      ],
+      "@core/*": [
+        "./packages/core/*"
+      ],
+      "@db/*": [
+        "./packages/db/*"
+      ],
+      "@adapters-gemini/*": [
+        "./packages/adapters-gemini/*"
+      ],
+      "@gateway/*": [
+        "./apps/gateway/*"
       ]
     },
     "allowJs": true,

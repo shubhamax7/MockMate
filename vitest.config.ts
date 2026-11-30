@@ -8,9 +8,20 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
-    include: ["src/**/*.{test,spec}.{ts,tsx}"],
+    include: [
+      "src/**/*.{test,spec}.{ts,tsx}",
+      "packages/**/*.{test,spec}.ts",
+      "apps/**/*.{test,spec}.ts",
+    ],
   },
   resolve: {
-    alias: { "@": path.resolve(__dirname, "./src") },
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+      "@ports": path.resolve(__dirname, "./packages/ports"),
+      "@core": path.resolve(__dirname, "./packages/core"),
+      "@db": path.resolve(__dirname, "./packages/db"),
+      "@adapters-gemini": path.resolve(__dirname, "./packages/adapters-gemini"),
+      "@gateway": path.resolve(__dirname, "./apps/gateway"),
+    },
   },
 });
